@@ -1,0 +1,696 @@
+% !TeX root = ../main.tex
+\chapter{事件产生器以及观测量定义}
+
+\section{事件产生器以及事件选择}
+蒙特卡洛事件产生器（Monte Carlo event generator）是高能物理中连接理论预言与实验观测的重要工具。在强子对撞机实验中，质子内部的 parton 按照 parton distribution function 参与硬散射过程，随后产生的高能 parton 还会经历 parton shower、hadronization 以及不稳定粒子的衰变等过程。因此，从微扰量子场论计算得到的矩阵元到最终实验中可观测的稳定末态粒子之间，需要经过一系列复杂的物理模拟。
+MC 事件产生器正是通过随机抽样的方法模拟上述过程\cite{ref3,ref4}。通常而言，事件产生首先根据给定的散射矩阵元和相空间权重产生 hard process 事件；随后再与 parton shower 程序结合，模拟初态辐射、末态辐射和强子化过程，最终得到包含稳定末态粒子的 event record。通过产生大量独立事件，可以获得不同物理过程的截面、运动学分布以及经过事件选择后的 expected yields。
+在本文中，MC 事件产生器用于产生 $pp\to WW\to \ell\ell\nu\nu$ 的 inclusive 样本和不同极化态样本。基于这些样本，本文进一步进行 truth-level object reconstruction、fiducial phase space selection、运动学观测量构造以及后续的模板拟合分析。
+
+本研究使用的事件产生器是POWHEG\cite{ref3}，它是一个基于NLO QCD计算的事件产生器，能够对各种粒子散射过程进行模拟并理论预测末态粒子信息。其工作原理为首先通过NLO QCD计算得到散射矩阵元，然后依据矩阵元进行MC抽样来产生matrix level事件。
+它所计算的主要是入射粒子为$q,\bar{q},g$的相关费曼图，但这些图的计算结果并不直接对应到真实实验结果。因为在LHC上进行的是质子质子对撞，而质子具有内部结构，由parton distribution function描述，
+这就意味着LHC上的一个事件中不仅包含我们的目标过程：$q\bar{q}\to WW\to llvv$，同时两个质子中其它的parton也会发生反应，使得最终实验观测到的结果远比matrix level计算结果复杂，
+另外由于色禁闭，单夸克不被允许稳定存在，但费曼规则本身并不对这一点提出限制，因此我们还要对上面计算过程中的夸克外线进行处理，让它们发生反应成为强子并最终衰变为稳定轻子。
+
+为了处理上面提到的两个问题，在产生了NLO事件之后，我们使用PYTHIA\cite{ref4}进行了parton shower和强子化处理，以模拟实际的完整物理过程并得到了truth level EVNT文件，这个文件中包含有所有的末态稳定粒子，为了从中选出我们要分析的来自WW的轻子对象，我们需要进行事件重建。
+我们使用Rivet\cite{ref5}进行truth level object重建和分析，首先是dressing lepton，我们将角距离$R=\sqrt{\Delta y^2+\Delta \phi^2}<0.1$的轻子光子对定义为dressed lepton并视为实际要处理的lepton对象，然后我们进行lepton和veto lepton的选择，选出横动量大于$27Gev$的轻子作为来自WW对的轻子候选，然后选出横动量大于$10Gev$
+的轻子也作为veto lepton，为了压制来自重味强子衰变、非 prompt lepton 以及 $WZ$、$ZZ$ 等多轻子过程的污染，本文要求事件中恰好包含两个满足信号选择条件的 charged leptons，并 veto 额外的轻子对象。
+然后我们进行了jet重建，采用$anti-k_T$算法\cite{ref15}，参数$R=0.4$，并利用重建完毕的lepton和jet信息算出
+$missing p_T$，这样我们便完成了事件重建，并在大量的末态粒子对象中选出了我们的目标分析对象。
+
+之后我们定义了一系列极化敏感的观测量来提取不同极化态的贡献。
+我们一共产生了五类过程（其中LT,TL被合并为一类）：inclusive WW, Longitudinal(LL) WW, Transverse（TT） WW以及Longitudinal-Transverse(LT/TL) WW
+,本研究会在WW信号已经从背景分离的前提下进行，目标是给出理想情况下对WW极化测量精度的估计。下表给出了事件详细信息：
+\begin{table}[H]
+  \centering
+  \begin{tabular}{llll}
+    \toprule
+    Process & Cross section (fb) & Number of events(before cuts) & Number of events(after cuts) \\
+    \midrule
+    inclusive WW & 1254.0 & 0.5M & 114868\\
+    LL WW & 66.1 & 0.5M & 92099 \\
+    TT WW & 863.1 & 0.5M & 115630 \\
+    LT/TL WW & 322.6 & 1M & 198648 \\
+    \bottomrule
+  \end{tabular}
+  \caption{原始截面\&事件数信息}
+  \label{tab:generatora}
+\end{table}
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    Process & Efficiency & yields(L=139fb$^{-1}$) \\
+    \midrule
+    inclusive WW & 0.229736 & 40038 \\
+    LL WW & 0.184198 & 1692 \\
+    TT WW & 0.231260 & 27744 \\
+    LT/TL WW & 0.198648 & 8908 \\
+    \bottomrule
+  \end{tabular}
+  \caption{cut效率\&预期事件数}
+  \label{tab:generatorb}
+\end{table}
+上面表格中的yields是利用
+$$
+\text{yields} = \mathcal{L} \times \sigma \times \epsilon
+$$
+计算所得，其中$\epsilon=N_{events}/N_{generated}$表示效率。
+可以看出在fiducial phase space下interference由于不完全的相空间积分对总截面有了$5\%$左右的影响
+
+\section{观测量定义}
+
+为了寻找可能的极化敏感观测量，我们定义了一系列观测量并绘制了其分布，用以初步估计哪些观测量是极化敏感的。
+以下是我们定义的观测量列表，由于缺少中微子信息我们无法重建W动量，自然也就无法建立出W质心系，因此下面的变量均定义在实验室系下，以粒子束流为极轴：
+\begin{itemize}
+\item $leading~p_T$：定义为两个lepton中$p_T$较大的那个，$p_T$为横向动量。
+\item $subleading~p_T$：定义为两个lepton中$p_T$较小的那个。
+\item $p_T^{ll}$：定义为两个lepton的系统横动量。
+\item $m_{ll}$：定义为两个lepton不变质量。
+\item $E_T^{miss}$：\[
+\vec{E}_T^{\rm miss}
+=
+-\sum_{\rm visible}\vec{p}_{T,i},
+\]
+其大小记为 $E_T^{\rm miss}$。
+\item $WW m_T$: 定义为$WW$系统的transverse mass，计算公式为$m_T=\sqrt{(E_{T,ll}+E_{T,miss})^2-|\vec{p}_{T,ll}+\vec{p}_{T,miss}|^2}$，其中$E_{T,ll}=\sqrt{m_{ll}^2+|\vec{p}_{T,ll}|^2}$。
+\item $cos\Delta \theta$: 定义为两个lepton之间的夹角的余弦值。
+\item $\Delta cos\theta$: 定义为两个lepton之间极角的余弦值的差。
+\item $ratio~p_T$ : 定义为$leading~p_T$与$subleading~p_T$的比值。
+\item $E_{lep}^{CoM}$: 定义为lepton在di-lepton质心系中的能量。
+\item $leading~y$: 定义为leading lepton的rapidity
+\item $subleading~y$: 定义为subleading lepton的rapidity
+\item $\Delta~y$: 定义为leading lepton与subleading lepton的rapidity之差
+\item $\Delta~\phi$: 定义为leading lepton与subleading lepton的方位角之差
+\end{itemize}
+
+上述观测量大致可以分为三类：单轻子运动学变量、双轻子系统变量以及角关联变量。它们分别从不同角度反映
+了 $W$ 玻色子衰变产物的能量分布、$WW$ 系统的整体运动学特征以及两个 $W$ 衰变之间的自旋关联信息，因此
+都可能对 $WW$ 极化态具有一定的区分能力。
+
+首先，轻子的横动量变量 $p_T^{\rm lead}$ 和 $p_T^{\rm sublead}$ 直接反映了 $W$ 玻色子衰变产物在
+实验室系中的能量尺度。由于不同极化态的 $W$ 玻色子具有不同的衰变角分布，末态轻子的动量谱也会随极化
+态发生改变。特别地，对于纵向极化的 $W$ 玻色子，其衰变轻子在 $W$ 静止系中的角分布与横向极化情形不
+同，因此在经过 Lorentz boost 到实验室系后，会在轻子 $p_T$ 分布上留下可观测差异。相应
+地，$p_T^{\rm lead}/p_T^{\rm sublead}$ 则刻画了两个轻子之间的横动量不对称性。当两个 $W$ 玻色
+子的极化组合不同时，两个衰变轻子的能量分配可能呈现不同特征，因此该比值变量也可以作为极化判别量之一。
+
+其次，$m_{\ell\ell}$、$p_T^{\ell\ell}$、$m_T^{WW}$ 和 $E_T^{\rm miss}$ 等变量描述了双轻子
+系统以及整个 $WW$ 候选系统的整体运动学性质。其中，$m_{\ell\ell}$ 是两个带电轻子构成系统的不变质
+量，它对两个轻子之间的夹角和能量均较为敏感，因此能够同时反映衰变能谱和角关联的信
+息。$p_T^{\ell\ell}$ 则表示双轻子系统在横向平面内的总动量，能够刻画 $WW$ 系统在横向方向上
+的 recoil 特征。由于本文研究的末态包含两个不可直接探测的中微子，完整重建 $WW$ 系统的不变质量
+较为困难，因此引入横质量 $m_T^{WW}$ 作为替代变量。该变量综合利用了双轻子系统
+与 missing transverse momentum 的信息，能够部分反映 $WW$ 系统的能量尺度。$E_T^{\rm miss}$ 来
+源于两个中微子在横向平面内动量之和的反向，因此也携带了 $W$ 玻色子衰变运动学的信息。
+
+此外，本文还引入了若干角关联变量，包括 $\Delta\phi$、$\Delta y$、$\cos\Delta\theta$ 和
+ $\Delta\cos\theta$。这些变量主要用于刻画两个带电轻子在空间方向上的相关性。由于 $WW$ 双玻色
+ 子系统的极化信息不仅体现在单个 $W$ 的衰变角分布中，也体现在两个 $W$ 衰变产物之间的自旋关联中
+ ，因此角变量通常对极化测量较为重要。$\Delta\phi$ 描述两个轻子在横向平面内的方位角差，对 $WW$ 系
+ 统的自旋关联和 recoil 结构较为敏感；$\Delta y$ 描述两个轻子在纵向方向上的分离程度，反映了末
+ 态轻子在束流方向上的拓扑结构；$\cos\Delta\theta$ 则直接刻画两个轻子三维动量方向之间的夹角
+ ，而 $\Delta\cos\theta$ 描述两个轻子相对于束流轴极角的差异。这些角变量可以补充单纯能量变
+ 量所无法完全捕捉的信息。
+
+最后，$E_{\rm lep}^{\rm CoM}$ 定义为轻子在双轻子质心系中的能量。与实验室系中的轻子横动量相
+比，该变量在一定程度上削弱了整体 boost 对轻子能量分布的影响，因此能够更直接地反映两个轻子在
+双轻子系统内部的能量分配。由于 $W$ 玻色子的极化态会改变衰变轻子在母粒子静止系中的角分布和能
+量关联，$E_{\rm lep}^{\rm CoM}$ 可能比实验室系中的单一动量变量更加敏感地捕捉极化差异。后
+续 BDT 的 feature importance 结果也表明，该变量在区分不同极化态时具有较高的重要性。
+
+综上，这些观测量并不是相互独立地反映极化信息，而是从能量尺度、动量不平衡、系统横质量以及末态
+轻子角关联等多个角度共同刻画 $WW$ 事件的运动学结构。单个观测量对不同极化态的区分能力可能有
+限，但多个变量之间可以提供互补信息。因此，除了直接比较各个变量的一维分布之外，本文还进一步采
+用机器学习方法对这些观测量进行多变量组合，以构造更具极化区分能力的新观测量。
+
+
+通过对这些观测量的分布进行比较，我们可以初步判断哪些观测量对于不同极化态的区分度较高，从而选择合适的观测量来进行极化分量的提取。
+图3.1，图3.2和图3.3展示了部分shape上能够一定程度上区分不同极化态的观测量的分布情况
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/1.png}
+  \caption{$cos\Delta \theta,p_T^{ll},ratio p_T,WW m_T$}
+  \label{fig.1}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/2.png}
+  \caption{$\Delta \phi,missing E_T,subleading p_T,\Delta cos\theta$}
+  \label{fig.2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/3.png}
+  \caption{$E_{lep in CoM},m_{ll},\Delta y,leading p_T$}
+  \label{fig.3}
+\end{figure}
+
+而实际实验中，观测量的分布不仅有shape，还会有normalization上的差异，这些差异同样可以提供极化态区分的信息，
+图 3.4、图 3.5 和图 3.6 展示了归一化到 $L=139\,\mathrm{fb}^{-1}$ 后的 expected yields 分布。它们代表的是预期实验应该测得的分布：
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/5.png}
+  \caption{$cos\Delta \theta,p_T^{ll},ratio p_T,WW m_T$}
+  \label{fig.4}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/4.png}
+  \caption{$\Delta \phi,missing E_T,subleading p_T,\Delta cos\theta$}
+  \label{fig.4}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/6.png}
+  \caption{$E_{lep in CoM},m_{ll},\Delta y,leading p_T$}
+  \label{fig.4}
+\end{figure}
+
+从上面的这些分布图中我们可以看到不同极化态的和与inclusive WW在shape上有差异，这种差异就是前文提到过的interference
+，与Z玻色子不同，在Z玻色子极化分析中不同极化态ZZ系统之间的干涉在fiducial phase space下对总截面仅有$0.6\%$\cite{ref9}的影响，而在这里可以看到interference不仅对总截面影响达到$5\%$，且对微分截面
+也有较大影响，这一点在其它WW测量中也有所体现\cite{ref10}，并且在这里我们可以看出interference在不同观测量中的强度不同，在某些观测量的某些bin中甚至影响能达到$40\%$，因此对于WW系统在后续的拟合中我们会将interference作为一个独立的组件来进行拟合，并且对其强度进行估计。
+
+从shape比较可以看出上面所列出的观测量对不同极化态的区分程度较为有限，而从expected yields的比较可以看出
+我们的目标极化态LL的相对强度较低，仅有$5\%$左右，与interference相当，这又会进一步影响我们的测量精度，为了解决这个问题，接下来我们考虑使用
+ml-based的方法来构造一个新的观测量以更好的区分不同极化态。
+
+\clearpage
+\chapter{Machine Learning-based的观测量构造}
+
+\section{ML 方法概述}
+
+在前一章中可以看到，单个运动学观测量虽然能够在一定程度上区分不同的
+$WW$ 极化态，但其区分能力通常较为有限。不同极化态之间的差异往往不是只
+体现在某一个变量上，而是同时分布在多个运动学变量及其相关性之中。因此，
+为了更充分地利用事件中的多维运动学信息，本文进一步采用 machine-learning-
+based 的方法构造新的极化敏感观测量。本研究主要使用两类机器学习模型：
+Boosted Decision Tree（BDT）和 Deep Neural Network（DNN）。其中 BDT 用于
+从输入变量中提取非线性的分类信息，而 DNN 则进一步结合原始运动学变量与
+BDT 输出，构造最终用于拟合的 DNN score。
+
+BDT 是高能物理分析中常用的多变量分类方法。其基本组成单元是 decision
+tree。对于一个分类问题，decision tree 会根据输入变量的一系列条件判断将样本
+逐步划分到不同的叶节点中。例如，在每一个节点处，算法会选择某个输入变量
+以及一个对应的切分阈值，使得切分后子样本中的类别纯度尽可能提高。单棵决
+策树可以较直观地学习输入变量与类别标签之间的关系，但其表达能力和稳定
+性有限，并且容易受到训练样本统计涨落的影响。因此，BDT 并不只使用单棵决
+策树，而是将许多棵弱分类能力的 decision trees 组合起来形成一个更强的分类
+器。
+
+本文使用 XGBoost~\cite{ref9} 实现 BDT 模型。XGBoost 属于 gradient boosting
+tree 方法，其核心思想是采用加法模型逐步构造分类器。设第 $m$ 步之前的模型
+输出为 $F_{m-1}(x)$，第 $m$ 步新加入一棵树 $h_m(x)$，则模型更新可写为
+\[
+F_m(x)=F_{m-1}(x)+\eta h_m(x),
+\]
+其中 $\eta$ 为 learning rate，用于控制每一步模型更新的幅度。在训练过程中，
+后加入的树会重点修正前面模型中分类效果较差的样本，从而逐步降低整体损
+失函数。由于 BDT 可以自动处理变量之间的非线性关系，并且对输入变量的单
+调变换和数值尺度不太敏感，因此它非常适合用于高能物理中的多变量分类任
+务。
+
+在本文中，BDT 的目标是区分 $LL$、$TL/LT$ 和 $TT$ 三类极化样本。作为
+输入特征，本文使用了上一章定义的多个极化敏感运动学变量，包括
+$p_T^{\rm lead}$、$p_T^{\rm sublead}$、$p_T^{\ell\ell}$、$m_{\ell\ell}$、$E_T^{\rm miss}$、
+$m_T^{WW}$、$\cos\Delta\theta$、$\Delta\cos\theta$、$p_T^{\rm lead}/p_T^{\rm sublead}$、
+$E_{\rm lep}^{\rm CoM}$、$y^{\rm sublead}$、$\Delta y$ 和 $\Delta\phi$。BDT 训练完成后，
+每个事件会得到一个 BDT 输出分数，该分数综合反映了该事件在多维变量空间
+中更接近哪一类极化样本。相比单一运动学变量，BDT 输出可以利用多个变量之
+间的互补信息，因此通常具有更好的极化区分能力。
+
+除了 BDT 之外，本文还使用 DNN 构造进一步优化的多变量判别量。DNN 是
+由多层神经元组成的前馈神经网络。每一层神经元接收上一层的输出，并通过线
+性变换和非线性激活函数得到新的特征表示。对于第 $l$ 层，神经网络的传播过
+程可以写为
+\[
+\mathbf{h}^{(l)}
+=
+f\left(
+W^{(l)}\mathbf{h}^{(l-1)}+\mathbf{b}^{(l)}
+\right),
+\]
+其中 $\mathbf{h}^{(l)}$ 为第 $l$ 层的输出，$W^{(l)}$ 和 $\mathbf{b}^{(l)}$ 分别为该层的权重
+矩阵和偏置向量，$f$ 为非线性激活函数。通过多层非线性变换，DNN 可以学习
+输入变量之间更复杂的相关结构，因此在处理高维非线性分类问题时具有较强
+的表达能力。
+
+本文使用 PyTorch~\cite{ref10} 搭建 DNN 模型。DNN 的输入包括上述 13 个
+运动学变量以及 BDT 输出分数，共 14 个输入特征。网络结构设置如下：
+\begin{itemize}
+    \item 输入层：包含 14 个输入特征；
+    \item 隐藏层：包含 4 个全连接隐藏层，每层 1024 个神经元；
+    \item 激活函数：隐藏层采用 LeakyReLU 激活函数；
+    \item 正则化：每个隐藏层之后加入 dropout，dropout rate 设置为 0.5；
+    \item 输出层：包含 3 个神经元，分别对应 $LL$、$TL/LT$ 和 $TT$ 三个类别；
+    \item 输出激活函数：采用 softmax 函数，将三个输出归一化为类别概率。
+\end{itemize}
+
+对于三分类问题，DNN 输出可以写为
+\[
+(p_{LL},p_{TL/LT},p_{TT}),
+\]
+其中
+\[
+p_{LL}+p_{TL/LT}+p_{TT}=1.
+\]
+这里 $p_{LL}$、$p_{TL/LT}$ 和 $p_{TT}$ 可以分别理解为模型判断该事件属于
+$LL$、$TL/LT$ 和 $TT$ 三类极化样本的概率。与 BDT 相比，DNN 的参数量更大，
+模型表达能力更强；同时，由于本文将 BDT 输出也作为 DNN 的输入之一，DNN
+不仅可以直接学习原始运动学变量之间的相关性，也可以进一步利用 BDT 已经提
+取出的判别信息。这样构造的 DNN 输出通常能够比单一 BDT 输出或单一运动学
+变量提供更强的极化区分能力。
+
+\section{训练过程}
+
+在训练样本的构造上，本文将总的 MC 样本划分为训练样本与测试样本两部分。训练样本用于优化 BDT 与 DNN 
+模型参数，测试样本则不参与训练过程，仅用于评估模型性能以及构造后续拟合中使用的观测量分布。由于训练
+样本与测试样本相互独立，因此可以在一定程度上避免模型在训练过程中记忆特定 MC 事件所导致的过拟合问
+题，并保证最终得到的 DNN 输出分布能够较为客观地反映模型对未知样本的分类能力。
+
+在将运动学变量输入 DNN 之前，本文对所有输入观测量进行了标准化处理。标准化参数仅由训练样本计算得到，并
+在验证样本和测试样本上固定使用，以避免测试样本信息泄漏到训练过程中。不同观测量的数值范围可能相差较
+大，例如轻子横动量、不变质量和横质量等变量通常以 GeV 为单位，其数值尺度明显大于角变量或比值变量。
+如果直接将这些未经处理的变量输入神经网络，数值范围较大的变量可能在梯度更新中占据主导地位，从而影响
+模型对其它变量信息的学习。为此，本文对输入变量进行标准化，使不同观测量在训练中具有相近的数值尺度。这
+样不仅有助于提高神经网络训练的稳定性，也能够加快损失函数的收敛。而为了避免BDT的过拟合被传递给DNN，最终用
+于绘图和拟合的 BDT/DNN 输出均来自独立测试样本；训练样本仅用于模型参数优化。
+
+DNN 的训练目标是区分 $LL$、$TL/LT$ 和 $TT$ 三类极化样本，因此本文将其作为一个三分类问题处理。网
+络输出层采用 softmax 激活函数，将三个输出神经元归一化为对应类别的概率：
+\[
+p_{LL}+p_{TL/LT}+p_{TT}=1.
+\]
+相应地，损失函数选取多分类交叉熵损失函数：
+\[
+\mathcal{L}_{\rm CE}
+=
+-\frac{1}{N}
+\sum_{n=1}^{N}
+\sum_{c}
+y_{n,c}\ln p_{n,c},
+\]
+其中 $N$ 为 batch 中的事件数，$c$ 遍历 $LL$、$TL/LT$ 和 $TT$ 三个类别，$y_{n,c}$ 为第 $n$ 个事
+件的真实类别标签，$p_{n,c}$ 为神经网络输出的对应类别概率。交叉熵损失函数可以度量模型输出概率分布与真
+实类别分布之间的差异，因此是分类任务中常用的目标函数。
+
+在训练过程中，learning rate 的选取会显著影响模型的收敛速度和最终性能。较大的 learning rate 有助
+于模型在训练初期快速接近较优区域，但如果在训练后期仍保持较大步长，则可能导致损失函数在最优点附近振
+荡，影响收敛稳定性。基于这一考虑，本文采用分段 learning rate 策略：在前 $70\%$ 的 epoch 中使
+用 learning rate $0.1$，使模型能够较快学习输入变量与极化类别之间的主要关系；在后 $30\%$ 
+的 epoch 中将 learning rate 降低至 $0.01$，使模型能够在较小步长下继续优化参数，从而提高训练后期
+的稳定性。
+
+epoch 数的选择同样需要在欠拟合和过拟合之间取得平衡。如果 epoch 数过少，模型尚未充分学习输入变量
+中的极化信息，训练集和验证集上的 loss 都可能保持在较高水平，表现为欠拟合；如果 epoch 数过多，模
+型可能逐渐记忆训练样本中的统计涨落，使训练集 loss 继续下降而验证集 loss 不再下降甚至上升，表现为
+过拟合。为确定合适的训练轮数，本文进行了多组不同 epoch 数的训练，并比较对应的 training loss 
+和 validation loss 曲线。结果表明，当 epoch 数取为 30 时，模型已经能够较充分地学习不同极化态
+之间的差异，同时 validation loss 未表现出明显上升趋势。因此本文最终采用 30 个 epoch 作为 DNN
+ 的训练轮数。
+
+DNN 训练完成后，每个事件会得到一个三维概率输出：
+\[
+(p_{LL},p_{TL/LT},p_{TT}).
+\]
+原则上可以直接使用 $p_{LL}$ 或三个类别概率作为后续拟合的输入。然而，本文的最终目标是构造一个适合
+模板拟合的一维观测量。若直接使用多维输出，会显著增加模板拟合的复杂度，并且在有限 MC 统计量下可
+能导致高维 binning 中的统计涨落较大。另一方面，若只使用单一的 $p_{LL}$，则可能丢
+失 $TL/LT$ 与 $TT$ 之间的部分相对信息。为此，本文将三分类输出压缩为一个一维 DNN score：
+\[
+DNN\_score
+=
+p_{LL}
++
+0.5\,p_{TL/LT}.
+\]
+该定义等价于将 $LL$、$TL/LT$ 和 $TT$ 三类事件分别映射到 $1$、$0.5$ 和 $0$ 附近。这样一方面可
+以保持不同极化态之间的有序区分，使越接近 1 的事件越类似于 $LL$，越接近 0 的事件越类似
+于 $TT$，而 $TL/LT$ 事件主要位于中间区域；另一方面也能够使最终的一维分布更加平滑，减少由于
+分类边界过于尖锐或 MC 统计涨落导致的局部不稳定性。较为平滑的模板分布对于后续基于最大似然估计的
+拟合是重要的，因为它可以降低 bin-to-bin fluctuation 对拟合结果的影响，提高数值优化过程的稳定性。
+
+\section{ML结果分析}
+下面展示了不同观测量在BDT训练中的重要性排名：
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/ranking.png}
+  \caption{BDT feature importance}
+  \label{fig.7}
+\end{figure}
+以及不同观测量之间的关联系数矩阵：
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/CM.png}
+  \caption{Correlation matrix of input features}
+  \label{fig.8}
+\end{figure}
+从上面的排名和关联系数矩阵中我们可以看出$E_T^{\rm miss}$、$\Delta\phi$、
+$p_T^{\rm lead}$、$m_T^{WW}$ 和若干轻子能量相关变量在 BDT 分类中贡献较大，同时这些观测量之间的相关性也较低，这使得它们成为了训练模型的有力输入特征。
+同时有一件有趣的事情是我们发现$m_{ll}$与$E_{lep in CoM}$之间存在很强的相关性，而后者在BDT中则占据了远超前者的重要性，这或许提示我们$E_{lep in CoM}$是一个和$m_{ll}$性质类似但在极化测量方面要更加优秀的观测量，在之后的
+其它测量中也有尝试该观测量的价值。
+
+最终DNN训练完成后会输出一个概率矢量，表示事件属于LL,TL/LT,TT三个类别的概率，我们定义：
+$$
+DNN\_ score=prob(LL)*1+prob(TL/LT)*0.5+prob(TT)*0
+$$
+这样定义DNN观测量可以使得LL的score较为靠近1而含有T分量的events的score则较为靠近0，这样一方面保证
+了观测量分布的平滑（为了保护后续拟合的数值稳定性），也尽可能地使不同极化态的score分布产生了差异。我
+们发现它在区分LL和TT方面表现出较好的性能，同时也能够一定程度上区分TL/LT与LL和TT，这使得它成为了一个
+极化敏感的观测量。以下是DNN输出的分布图：
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/DNN_shape.png}
+    \caption{DNN输出分布图(shape)}
+    \label{fig.5}
+  \end{minipage}
+  \hspace{0.05\textwidth}
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/DNN_yields.png}
+    \caption{DNN输出分布图(yields)}
+    \label{fig.6}
+  \end{minipage}
+\end{figure}
+
+从上面的分布图中我们可以看到DNN输出在shape上能够较好地区分不同极化态，尤其是LL和TT之间的区分度得到了显著提升，
+这为我们后续的极化分量提取提供了一个有力的工具。而yields的分布图上可以看出在我们将观测量限制到区间$[0,1]$后，
+原本的interference也被压缩到了较小区间，于是其效应就更加难以忽略，这要求我们在构造待拟合model时将interference
+也纳入考虑。
+这里也列出了BDT的输出分布图：
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/BDT_shape.png}
+    \caption{BDT输出分布图(shape)}
+    \label{fig.9}
+  \end{minipage}
+  \hspace{0.05\textwidth}
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/BDT_yields.png}
+    \caption{BDT输出分布图(yields)}
+    \label{fig.10}
+  \end{minipage}
+\end{figure}
+可以看出BDT的输出在区分LL和TT方面也有一定的性能提升，从分布的峰位区分度以及曲线平滑度来看都不如DNN，这一方面
+是因为BDT模型复杂度较低，DNN的参数量要远大于BDT，另一方面是BDT结果本身会作为输入给到DNN，可以认为DNN同时在学习原始数据特征
+以及BDT蒸馏出的数据特征，这也使得DNN的性能得到了进一步提升。
+
+为了定量描述不同的观测量对不同极化态的区分能力，我们引入$JS-divergence$\cite{ref16}：
+$$
+D_{JS} = \frac{1}{2} \left( D_{KL}(P || M) + D_{KL}(Q || M) \right)
+$$
+其中 $P$ 和 $Q$ 分别表示两个不同极化态的观测量概率密度分布，$M = \frac{1}{2}(P + Q)$ 是它们的平均分布，$D_{KL}$ 表示 Kullback-Leibler 散度，定义为$D_{KL}(P || Q) = \int P(x) \log \frac{P(x)}{Q(x)} dx$。
+对于实际的 binned histogram，本文采用离散形式
+\[
+D_{\rm JS}(P,Q)
+=
+\frac{1}{2}\sum_i p_i\log\frac{p_i}{m_i}
++
+\frac{1}{2}\sum_i q_i\log\frac{q_i}{m_i},
+\quad
+m_i=\frac{p_i+q_i}{2},
+\]
+其中 $p_i$ 和 $q_i$ 分别表示两个归一化直方图在第 $i$ 个 bin 中的概率。
+
+$JS-divergence$来自于信息论，是一种对称且有界的分布差异度量参数，用来描述两个概率分布的差异程度。它本质上是在度量两个概率分布的信息量的差异，其定义就是两个概率分布相对于其平均分布的相对熵，它可以理解为两个分布相对于平均分布的信息差异，因此能够反映两个分布在形状上的可区分程度。它的值域为 $[0, ln2]$(在这里我们采用的是自然对数底)，其值越大表示两个分布之间的差异越大，因此可以用来定量评估不同观测量在区分不同极化态方面的性能。
+接下来我们利用shape分布分别计算了上面定义的观测量的$JS-divergence$，并将结果绘制成矩阵：
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/JS_distance.png}
+  \caption{不同观测量的JS-divergence矩阵}
+  \label{fig.11}
+\end{figure}
+
+矩阵的横纵轴分别为三种极化态，矩阵中的每个元素表示对应观测量在区分两种极化态时的$JS-divergence$，从上面的矩阵中我们可以看出DNN输出在区分LL和TT方面的性能是最好的，
+通过比较可以注意到DNN输出的$JS-divergence$在区分LL和TT方面的值大约是原始观测量中最好的$cos\Delta \theta$的两倍以上，同时在区分其它极化态方面的值也远大于原始观测量，并且相对于BDT输出的$JS-divergence$也有了显著提升，这些结果都表明DNN输出在区分不同极化态方面具有较强的性能。
+
+\chapter{纵向极化信号强度与占比测量}
+
+\section{理论基础}
+在完成了观测量的定义和构造之后，我们使用了一个基于Maximum Likelihood Estimation（MLE）的方法来提取不同极化态。
+我们准备了两种model，一种是基于shape的model，用来拟合极化fraction，另一种则是基于shape+normalization的model，用来拟合信号强度。shape-based model只考虑观测量分布的形状差异，而shape+normalization model则同时考虑了形状和归一化上的差异。
+第一种模型适合回答在inclusive过程中不同极化态分别占有了多少的问题，而第二种模型则适合回答在inclusive过程LL信号强度是否显著，是否符合标准模型预期的问题：
+$$
+\begin{aligned}
+T_{incl}(x)&=\mu_{s}T_{LL}(x)+\mu_bT_{TX}(x)+\sqrt{\mu_s \mu_b}T_{interference}(x) \\
+T_{incl}(x)&=N_{tot}(f_sP_{LL}(x)+f_bP_{TX}(x)+\sqrt{f_s f_b}I_{int}(x))
+\end{aligned}
+$$
+其中$\mu_s$被定义为信号强度，$f_s$定义为LL的fraction，$T_{incl}(x)$表示inclusive WW的观测量分布，$T_{LL}(x)$，$T_{TX}(x)$和$T_{interference}(x)$分别表示LL,TX和interference的观测量分布，$\mu_s$和$\mu_b$分别表示LL和TX的信号强度，$N_{tot}$表示总事件数，$f_s$表示LL的占比，$P_{LL}(x)$ 和 $P_{TX}(x)$ 为归一化后的正定概率密度模板，
+而 $I_{\rm int}(x)$ 表示 interference shape template。由于 interference template
+允许出现负 bin content，它并不是通常意义下的概率密度函数。另外需要注意上面的模板都建立在WW已经完全从背景过程中分离的前提上。
+两个model都包含两个自由度，分别是$\mu_s,\mu_b$与$N_{tot},f_s$，我们通过最大化似然函数来估计这些参数的值，从而得到LL的信号强度和占比的测量结果。
+在理论上我们可以估计最后极化fraction的测量精度会低于信号强度的测量精度，因为fraction的测量需要同时考虑shape和normalization上的差异，而信号强度的测量
+则已经确定了normalization的差异，下面是一个简单的估计结果，略去interference项并以不同template的pdf为基础我们有：
+$$
+\begin{aligned}
+\sigma_{data} p_{data}(x)&=\sigma_s\mu_{s}p_{LL}(x)+\sigma_b\mu_b p_{TX}(x) \\
+L\sigma_{data} p_{data}(x)&=N_{tot}(f_sp_{LL}(x)+(1-f_s)p_{TX}(x))
+\end{aligned}
+$$
+所以我们有$f_s=\frac{\mu_s\sigma_s}{\sigma_s \mu_s +\mu_b\sigma_b},N_{tot}=L(\sigma_s \mu_s +\mu_b\sigma_b)$,进而利用误差传递公式
+我们有：
+$$
+\begin{aligned}
+\sigma^2(f_s)&=(\frac{\sigma_s\sigma_b\mu_s}{(\mu_s \sigma_s+\mu_b\sigma_b)^2})^2\sigma^2(\mu_b)+
+(\frac{\sigma_s\sigma_b\mu_b}{(\mu_s \sigma_s+\mu_b\sigma_b)^2})^2\sigma^2(\mu_s)-2\mu_b\mu_s(\frac{\sigma_s\sigma_b}{(\mu_s \sigma_s+\mu_b\sigma_b)^2})^2Cov(\mu_s,\mu_b)\\
+&\Rightarrow \frac{\sigma(f_s)}{f_s}=\frac{\sigma(\mu_s)}{\mu_s}\sqrt{\frac{\mu_s^2\sigma_s^2+\mu_b^2\sigma_b^2\frac{\sigma^2(\mu_b)}{\sigma^2(\mu_s)}-2\sigma_b^2\frac{\mu_s}{\mu_b}\frac{Cov(\mu_s,\mu_b)}{\sigma^2(\mu_s)}}{(\sigma_s\mu_s+\sigma_b\mu_b)^2}}
+\end{aligned}
+$$
+若假设$\sigma(\mu_b)\approx \sigma(\mu_s)\approx1$,$Cov(\mu_s,\mu_b)\approx -\sigma(\mu_s)\sigma(\mu_b)$且$\sigma(\mu_s)\approx\sigma(\mu_b)$，则有
+$$
+\frac{\sigma(f_s)}{f_s}\approx \frac{\sigma(\mu_s)}{\mu_s}\sqrt{\frac{\sigma_s^2+\sigma_b^2+2\sigma_b^2}{\sigma_s^2+\sigma_b^2+2\sigma_b\sigma_s}}
+$$
+从上面的公式中我们可以看出当$\sigma_b\gg \sigma_s$时，在本文采用的理想化模型和参数化方式下，可以预期 fraction 的相对不确定度通常会大于信号强度测量中的对应不确定度。
+
+而另外一个需要解决的问题是interference的处理，我们可以利用yields的分布来简单定义$T_{interference}(x)=T_{incl}(x)-T_{LL}(x)-T_{TX}(x)$，这样就可以正常进行信号强度拟合
+，但是注意到在fraction的拟合中interference项被写成了$I_{int}(x)$，而interference有正有负并不是一个
+可以被归一化为概率密度的分布，所以我们需要理论给出其归一化系数以匹配其它的输入分布，另一方面$f_s,f_b$并不独立，可以想象到
+在拟合中它们二者是负相关的。
+
+为了解决interference项的相关问题，我们对比两种拟合model，可以发现它们本质上只相差一组参数变换：
+$$
+\begin{aligned}
+L\sigma_s\mu_s&=N_{tot}f_s \\
+L\sigma_b\mu_b&=N_{tot}f_b \\
+L\sqrt{\mu_s \mu_b}T_{interference}(x)&=N_{tot}\sqrt{f_s f_b}I_{int}(x) \\
+\end{aligned}
+$$
+这样比对我们可以得知$I_{int}(x)=\frac{N_{interference}}{\sqrt{N_{LL}N_{TX}}}T_{interference}(x)$,我们将这个归一化因子记作$\kappa=\frac{N_{interference}}{\sqrt{N_{LL}N_{TX}}}$，
+而另一方面我们知道inclusive WW的分布是由LL，TX，interference三者组成，因此model中的系数需要满足：
+$$
+\begin{aligned}
+1=f_s+f_b+\kappa\sqrt{f_s f_b} \\
+\end{aligned}
+$$
+令 $y=\sqrt{f_b}$，上式可化为关于 $y$ 的二次方程。由于 $f_b$ 表示非 LL 分量的 fraction，应选择满足 $f_b\ge 0$ 的物理解。
+$$
+\Rightarrow f_b=(1-f_s)+\frac{\kappa^2}{2}f_s-\frac{\kappa}{2}\sqrt{f_s}\sqrt{\kappa^2f_s+4-4f_s}
+$$
+这样我们就得到了完整的fraction拟合model，包含两个自由度，分别是$f_s$和$N_{tot}$
+
+关于拟合数值方法，对于给定的观测量直方图，记第 $i$ 个 bin 中 pseudo-data 的事件数为 $n_i$，
+模型预期为 $\nu_i(\theta)$，其中 $\theta$ 表示待拟合参数。对于信号强度拟合有$\nu_i=\mu_s T_{LL}(x)+\mu_b T_{TX}(x)+\sqrt{\mu_s \mu_b} T_{interference}(x)$，对于极化fraction拟合有$\nu_i=N_{tot}(f_sP_{LL}(x)+f_bP_{TX}(x)+\sqrt{f_s f_b}I_{int}(x))$，
+本文采用 binned Poisson likelihood\cite{ref17}：
+\[
+\mathcal L(\theta)
+=
+\prod_i
+\frac{\nu_i(\theta)^{n_i}e^{-\nu_i(\theta)}}{n_i!}.
+\]
+等价地，可以最小化负对数似然
+\[
+-2\ln\mathcal L
+=
+2\sum_i
+\left[
+\nu_i-n_i+n_i\ln\frac{n_i}{\nu_i}
+\right],
+\]
+其中在 $n_i=0$ 时最后一项取为零。
+
+\section{拟合结果}
+通过上面的分析我们得到了完整的拟合model，接下来我们使用ROOT库中的RooFit工具\cite{ref18}来进行拟合，以下是拟合结果的展示：
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/signal_strength.png}
+    \caption{信号强度拟合结果}
+    \label{fig.11}
+  \end{minipage}
+  \hspace{0.05\textwidth}
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/fraction.png}
+    \caption{fraction拟合结果}
+    \label{fig.12}
+  \end{minipage}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/likelihood_mu.png}
+    \caption{信号强度likelihood scan}
+    \label{fig.13}
+  \end{minipage}
+  \hspace{0.05\textwidth}
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/likelihood_frac.png}
+    \caption{fraction likelihood scan}
+    \label{fig.14}
+  \end{minipage}
+\end{figure}
+上面的图像展示了prefit和postfit的分布对比，由于在这里我们定义interference时直接使用了inclusive WW的分布减去LL和TX的分布，
+因此可以看到在prefit阶段（假设$\mu_s,\mu_b$都为1）model已经能够很好的描述数据分布，而postfit阶段则通过将待拟合参数调整至估计值与待拟合sample对比来
+来反映拟合结果的好坏，可以看到在fraction的拟合中postfit的分布与数据分布吻合程度得到了一定的提升，同时我们也得到了LL的信号强度$\mu_s,\mu_b$和占比$f_s,N_{tot}$的测量结果，具体数值如下表所示：
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lc}
+    \toprule
+    fitting parameter & value \\
+    \midrule
+    $\mu_s$ & $1.00\pm0.03094$ \\
+    $\mu_b$ & $1.00\pm0.00539$ \\
+    $p-value(H_0:\mu_s=0)$ & $0 $\\
+    $significance$ & $ 84.78$\\
+    \bottomrule
+  \end{tabular}
+  \caption{拟合结果总结--信号强度}
+  \label{tab:fit_results}
+\end{table}
+\begin{table}[H]
+  \centering
+  \begin{tabular}{lc}
+    \toprule
+    fitting parameter & value \\
+    \midrule
+    $f_s$ & $0.0422\pm0.00129$ \\
+    $N_{tot}$ & $40326\pm200.8$ \\
+    $p-value(H_0:f_s=0)$ & $0 $\\
+    $significance$ & $ 84.78$\\
+    \bottomrule
+  \end{tabular}
+  \caption{拟合结果总结--极化fraction}
+  \label{tab:fit_results}
+\end{table}
+
+通过比对用作拟合样本的yields，可以发现各个待拟合参数的中心值都符合预期，由于背景（非LL极化态）的截面远大于信号（LL极化态）的截面，因此$\mu_s$的测量精度要远低于$\mu_b$，这与预期是一致的。
+而由于我们使用的是truth level事件样本，且没有考虑任何系统误差，因此理论上我们能得到一个非常精确的测量结果。这也同样反映在了表格中。
+
+在假设检验部分，我们采用的原假设是完全不存在 LL 极化态。由于 interference 项来自 LL 与其他极化态振幅之间的干涉，因此在该原假设下 LL 项和 interference 项会同时消失。于是原假设对应的模型只包含 TX+TT 成分，其分布与包含 LL 和 interference 的 inclusive WW 分布存在显著差异。另一方面，本文使用的 pseudo-data 是由包含 LL 极化态和 interference 的 MC 模板构造得到的，因此在这种理想化的 stat-only 条件下，profile likelihood ratio 给出了非常大的$q_0$
+，对应极小的 p-value。数值上，该 p-value 已经低于双精度浮点数能够正常表示的范围，因此在程序输出中表现为 0，而对应的 significance 非常大。需要强调的是，这一结果不能直接理解为真实实验分析中的预期显著性，因为当前拟合没有包含系统误差、MC 统计误差、背景不确定性、理论不确定性以及其他 nuisance parameters。它更主要反映的是：在理想化条件下，我们所构造的观测量和模板拟合模型对于区分 LL 极化分量及其伴随 interference 贡献具有很强的敏感性。
+
+从yields对比可以看出interference对总截面有$5\%$左右的影响，那么一个自然的问题是这样的interference会对极化fraction的测量产生什么样的影响呢？
+为了解决这个问题，我们重新构造了两组模型：
+$$
+\begin{aligned}
+T'_{incl}(x)&=N_{tot}(f_sP_{LL}(x)+f_bP_{TX}(x)+\alpha\sqrt{f_s f_b}I_{int}(x))\\
+T'_{incl}(x)&=N_{tot}(f'_sP_{LL}(x)+(1-f'_s)P_{TX}(x))
+\end{aligned}
+$$
+并且利用前面已经得到的template重新构造inclusive模板：
+$$
+T'_{incl}(x)=T_LL(x)+T_{TX}(x)+\alpha T_{interference}(x)
+$$
+其中 $\alpha$ 是一个可调节的参数，用于控制 interference 项的强度。当 $\alpha=1$ 时，模型与之前的定义完全一致；当 $\alpha=0$ 时，模型中不包含 interference 项。
+通过改变$ \alpha$并对每一个$\alpha$都进行参数拟合，我们可以得到一系列$\{f_s,f'_s \}$，进而对比它们之间的差异
+来评估interference强度对fraction测量的影响，以下是结果展示：
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/alpha_scan_fLL_comparison.png}
+    \caption{两种拟合model的对比}
+    \label{fig.15}
+  \end{minipage}
+  \hspace{0.05\textwidth}
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=1\textwidth]{figures/alpha_scan_ratio_fLL_noInt_over_withInt.png}
+    \caption{两种拟合model的结果比值}
+    \label{fig.16}
+  \end{minipage}
+\end{figure}
+我们对$\alpha$进行了从0到1.3的参数扫描。图5.5展示的是有无interference的fraction拟合结果对比，图5.6展示的是
+二者的比值。可以看到随着interference项强度的增强，二者的差异在不断变大，并且从图5.5可以看出二者的变化趋势也是相反的，即随着interference强度
+增强，包含interference的fraction测量结果在降低而不包含interference的fraction测量结果在不断升高，这说明在不包含interference的拟合模型中：
+\begin{itemize}
+  \item interference项会被错误的计入到LL分量中从而导致测量的结果被高估
+  \item interference对inclusive WW的shape产生影响，于是拟合模型需要通过增加LL分量来修正这种影响，从而导致测量结果被高估
+\end{itemize}
+可以预见到interference的shape在拟合中会起到较为重要的作用，对于WW极化测量，interference项的存在会对inclusive WW的shape
+产生较为明显的修正，这就导致不考虑interference项的拟合即使在interference项强度较低时也会出现明显的偏差。
+
+最后要注意的是，本文使用 inclusive MC 样本作为 pseudo-data，因此该拟合主要可视为在 truth-level 条
+件下对所构造模板模型的 closure test。真实实验分析中，pseudo-data 与模板之间的统计相关性、探测器
+效应以及背景过程均需要进一步考虑。
+
+\chapter{总结与展望}
+本文围绕 LHC 上 pp→WW→ℓℓνν 过程中的 WW 极化测量开展研究，重点关注双纵向极化分量 
+在 fiducial phase space 中的提取能力。由于 W 玻色子的纵向极化自由度与电弱对称性破缺机制密切相关，
+精确测量 WW 系统中的纵向极化成分不仅可以检验标准模型对规范玻色子相互作用的预言，也能够为寻找超出标准
+模型的新物理效应提供重要线索。
+
+在理论框架方面，本文从矢量玻色子的自旋密度矩阵出发，讨论了 WW 双玻色子系统不同极化态对末态轻子运动学
+分布的影响。由于 pp→WW→ℓℓνν 末态中包含两个不可直接探测的中微子，完整重建两个 W 玻色子的四动量较为
+困难，因此本文没有直接进行完整自旋密度矩阵测量，而是通过构造极化敏感的可观测量，并利用不同极化模板
+对 inclusive 分布进行拟合，从而提取纵向极化成分。与此同时，本文注意到在 fiducial phase space 中
+，由于相空间选择破坏了全相空间积分下不同极化态之间的正交性，极化干涉项不仅会改变观测量分布的形状，
+也会对总截面产生不可忽略的影响。因此，在后续模板拟合中，本文将 interference 作为独立贡献纳入模型。
+
+在样本产生与事件选择方面，本文使用 POWHEG 产生 NLO 精度的 pp→WW→ℓℓνν inclusive 样本与不同极化样本
+，并利用 PYTHIA 进行 parton shower 和强子化处理。随后基于 truth-level 稳定末态粒子进行 dressed 
+lepton、jet 以及 missing transverse momentum 的重建，并在接近 ATLAS 分析的 fiducial phase
+ space 中进行事件选择。通过比较不同极化样本在若干运动学变量上的 shape 分布与 expected-yield 分布
+ ，本文发现单一运动学变量虽然对不同极化态具有一定区分能力，但总体区分度有限，尤其是 双纵向极化分量
+ 相对较小，使得仅依赖传统观测量进行测量会受到统计精度的限制。
+
+ 为提高不同极化态之间的区分能力，本文进一步采用了机器学习方法构造多变量判别量。首先使用 XGBoost 训
+ 练 BDT 分类器，以多个极化敏感运动学变量作为输入；随后将 BDT 输出与原始运动学变量共同作为 DNN 输入
+ ，训练三分类神经网络来区分 LL、TL/LT 和 TT 三类极化样本。训练结果表明，DNN 输出变量相较于单一运动
+ 学变量能够更有效地区分 LL 与 TT 极化态，同时对 TL/LT 分量也保持一定区分能力。因此，本文最终选取 
+ DNN score 作为主要拟合观测量，用于后续纵向极化信号强度与极化 fraction 的提取。
+
+在拟合部分，本文构造了两类模板拟合模型：一类是基于 shape 与 normalization 的信号强度拟合模型，用于
+提取双纵向极化分量的信号强度 μ；另一类是基于极化 fraction 的拟合模型，用于直接估计 双纵向极化分量在
+ inclusive WW 事件中的占比。为了处理 fiducial phase space 中不可忽略的 interference 贡献，本文通
+ 过 inclusive 模板与各极化模板之差构造 interference template，并在模型中加入相应的归一化约束。基
+ 于 truth-level MC pseudo-data 的拟合结果显示，在本文选取的 fiducial phase space 与理想化假设
+ 下，极化 fraction 为$f_{LL}=0.0422\pm0.00129$，纵向极化信号强度为$\mu_s=1.00±0.03094.$
+拟合中心值与输入模板预期相符，说明本文构造的模型能够在理想条件下较好地恢复纵向极化分量。同时，由于
+非纵向极化分量的截面远大于双纵向极化分量，背景强度参数$\mu_b$的统计不确定度明显小于$\mu_s$，这与统
+计预期一致。
+
+需要指出的是，本文的研究仍然基于若干理想化假设。首先，本文主要使用 truth-level 样本进行分析，没有考
+虑探测器分辨率、重建效率、误识别率以及 pile-up 等实际实验效应，因此得到的测量精度应理解为理想条件
+下的预期灵敏度，而不能直接等同于真实实验测量精度。其次，本文暂未系统考虑理论不确定度与实验系统误差
+，例如 PDF 不确定度、renormalization/factorization scale 变化、parton shower 模型差异、
+luminosity 不确定度、lepton reconstruction efficiency、jet energy scale 以及
+ missing transverse momentum 相关不确定度等。这些系统误差在真实分析中可能显著影响极化 fraction 
+ 和信号强度的测量结果。再次，本文目前仅在 WW 信号已经与背景分离的前提下进行研究，而真实实验中还需
+ 要处理 top、Z+jets、非共振 WW、fake lepton 等背景过程，这些背景会进一步降低纵向极化分量的测量灵
+ 敏度。
+
+未来可以从以下几个方向继续改进。第一，可以将分析从 truth level 推进到 detector level，引入完整
+的探测器模拟与重建过程，从而更真实地评估实验可测性。第二，可以在拟合模型中系统加入主要实验与理论不
+确定度，并通过 nuisance parameters 对其进行约束，以得到更接近真实实验分析的结果。第三，可以进一
+步研究 interference template 的理论定义与归一化方式，比较将 interference 固定为理论预言、作为
+自由参数拟合以及作为带约束 nuisance parameter 处理时对最终结果的影响。第四，可以尝试更复杂的多
+变量分析方法，例如直接使用多输出神经网络进行 template fit、引入 adversarial training 降低模
+型对系统误差的敏感性，或使用 normalizing flow 等方法构造更高维的似然比判别量。第五，在统计量允
+许的情况下，可以进一步扩展到完整的 WW spin density matrix 测量，从而不仅提取对角极化 fraction，
+也研究不同极化态之间的相关性与非对角干涉结构。
+
+综上，本文建立了一套从 polarized MC 样本生成、fiducial event selection、极化敏感观测量构造、
+机器学习判别量训练到模板拟合提取双纵向极化分量的完整分析流程。研究结果表明，基于多变量机器学习方
+法构造的 DNN score 能够有效增强 WW 极化态之间的区分能力，并在理想化 truth-level 条件下实现对
+双纵向极化 fraction 与信号强度的精确提取。这为后续在更真实实验条件下开展 WW 极化测量以及进一步
+研究电弱对称性破缺机制提供了基础。
