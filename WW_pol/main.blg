@@ -1,0 +1,58 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: ustcthesis-numerical.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 150 items from 100.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: bib/ustc.bib
+You've used 24 entries,
+            5428 wiz_defined-function locations,
+            1207 strings with 11788 characters,
+and the built_in function-call counts, 194918 in all, are:
+= -- 4124
+> -- 21941
+< -- 27452
++ -- 7319
+- -- 1140
+* -- 1601
+:= -- 26969
+add.period$ -- 94
+call.type$ -- 24
+change.case$ -- 159
+chr.to.int$ -- 6800
+cite$ -- 24
+duplicate$ -- 537
+empty$ -- 2907
+format.name$ -- 544
+if$ -- 50911
+int.to.chr$ -- 1
+int.to.str$ -- 25
+missing$ -- 0
+newline$ -- 157
+num.names$ -- 72
+pop$ -- 10135
+preamble$ -- 1
+purify$ -- 46
+quote$ -- 0
+skip$ -- 20531
+stack$ -- 0
+substring$ -- 9923
+swap$ -- 24
+text.length$ -- 372
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 264
+warning$ -- 0
+while$ -- 433
+width$ -- 0
+write$ -- 388

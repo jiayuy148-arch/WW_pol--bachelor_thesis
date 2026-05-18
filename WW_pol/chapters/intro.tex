@@ -1,0 +1,283 @@
+% !TeX root = ../main.tex
+
+% \chapter{简介}
+
+\chapter{简介}
+
+% \subsection{二级节标题}
+
+% \subsubsection{三级节标题}
+
+% \paragraph{四级节标题}
+
+% \subparagraph{五级节标题}
+\section{物理背景}
+从庞加莱对称性与粒子内禀$SU(3)_C\otimes SU(2)_L\otimes U(1)_Y$对称性出发构
+造理论并预测现象的现代物理理论，已经成为了我们理解自然界的基石。
+标准模型作为现代物理理论的一个重要组成部分，成功地描述了基本粒子及其相互作用，并且在过去几十年中得到了大量实验验证。\cite{ref11,ref12}
+然而，尽管标准模型取得了巨大的成功，但它仍然存在一些未解之谜，例如暗物质、暗能量以及引力的量子化等问题，这些都提示
+着我们需要寻找超越标准模型的新物理现象。
+
+自发对称性破缺是标准模型用于解释质量起源的核心机制之一，而对弱相互作用玻色子极化的研究给出了一个重要的窗口来研究这种对称性破缺。我们知道规范玻色子
+在规范对称性约束下并不天然具有质量，但通过Higgs机制，W和Z玻色子通过电弱对称性破缺获得了质量，这种
+对称性的破缺为这两种粒子引入了一个额外的自由度（相较于无质量玻色子而言），反映在极化态上就是它们
+具有三种不同的极化态：两种横向极化态与一种纵向极化态。其中纵向极化态的存在尤其被我们所关心，原因在于
+它直接来自于Higgs机制并且其信号强度会随着能量升高而被增强，这使得它成为了一个检验对称性破缺以及相关参数
+细节的敏感探针。
+
+从理论角度看，纵向极化规范玻色子在高能区具有特殊的重要性。根据 Goldstone boson equivalence theorem\cite{ref13}，在能
+量远大于 $W$ 玻色子质量的极限下，纵向极化的 $W$ 玻色子与电弱对称性破缺过程中产生的 Goldstone 模式
+密切相关。因此，$W_LW_L$ 过程可以被视为研究电弱对称性破缺机制的直接窗口。标准模型中，Higgs 玻色子
+的引入不仅赋予 $W$ 和 $Z$ 玻色子质量，也保证了纵向规范玻色子散射振幅在高能区满足幺正性要求。如
+果 Higgs 机制或规范玻色子自相互作用存在偏离标准模型的修正，这些偏离往往会在纵向极化分量中被放大，并
+可能表现为极化分支比、微分截面或角关联分布的异常。
+
+另一方面，$WW$ 产生过程本身也是检验电弱规范结构的重要过程。标准模型对三规范玻色子耦合、Higgs 相关
+相互作用以及不同极化态之间的干涉结构都给出了明确预言。因此，对 $WW$ 极化分量的测量不仅可以验证标准
+模型对电弱相互作用的描述，也可以为异常三规范玻色子耦合、有效场论高维算符以及其它新物理模型提供约束。
+相比直接对$WW$产生截面进行测量，对不同极化$WW$分量分别进行测量能够进一步分解末态中的自旋信息，从而提供更精细的动力学检验。
+
+然而，在 $pp\to WW\to \ell\nu\ell\nu$ 过程中，两个中微子的存在使得事件重建较为困难，无法像全可
+见末态那样直接重建两个 $W$ 玻色子的静止系。因此，如何在有限的可观测信息中提取极化敏感特征，是该测
+量面临的核心问题。本文正是围绕这一问题，尝试利用末态带电轻子和 missing transverse momentum 构造
+极化敏感观测量，并进一步借助多变量分析方法提高不同极化态之间的区分能力。
+
+在过往的研究中，对于W的极化测量已经取得了显著的进展，例如CDF、D0、ATLAS和CMS等实验都对W的极化态进行
+了测量，并且结果与标准模型的预期一致\cite{ref1,ref2,ref8,ref9}。与Z玻色子相比，W的极化测量更具挑战性，因为其衰变
+末态中包含一个不可探测的中微子，这使事件重建变得更加困难，但另一方面W的产生截面更大，又能够提供
+更多的事件样本，使得使用更精细的分析方法成为可能。本研究聚焦于测量LHC上WW对的极化分量，一方面
+尝试通过分析WW极化分量来检验标准模型预期，另一方面也为后续可能的WW完整自旋密度矩阵（SDM）测量奠定基础。
+
+\section{研究方法}
+
+在 $pp$ 对撞过程中，$W$ 玻色子作为寿命极短的不稳定中间态产生并迅速衰变为其它稳定轻子，在这里我们取其中一条衰变道进行研究：$pp\to WW\to \ell\ell \nu\nu$。实验上无法直接观测 $W$ 玻色子本身，
+更无法逐事件直接测量其极化态；极化信息只能通过其衰变产物的角分布和运动学分布在统计意义上提取。不同极化态的W会衰变产生
+不同的轻子角变量分布，如果我们认为一个inclusive WW系统完全由不同极化态的WW混合而成，那么最终我们观测到的观测量分布也就会
+由几种不同的极化态贡献按照一定比例混合而成，这意味着如果我们能够理论给出单极化态WW系统所对应的观测量的分布，并获取到相应的inclusive WW实验
+数据，那么就可以通过拟合的方法来提取不同极化态的贡献。
+
+本研究将通过POWHEG事件产生器来理论模拟计算单极化态WW的不同观测量分布，通过一系列event selection来使得理论计算结果尽可能贴近
+实验预期结果。可以预见到不同的观测量会具有不同的区分不同极化态的能力，因此我们会尝试系列观测量来寻找最为极化敏感的观测量，并使用
+Machine-Learning-based multi-variable分析方法来构造最终的分析模型。同时，我们使用 POWHEG 生成的 inclusive WW 样本作为 pseudo-data，
+进而估计所构造观测量在理想 truth-level 条件下能够达到的极化测量精度。
+
+本文具体分析流程如下：
+
+我们首先使用POWHEG事件产生器来产生polarized与inclusive WW样本，然后利用PYTHIA对样本进行parton shower与hadronization，这样便得到
+truth level（即不考虑探测器效应）的理论预期，接着我们使用Rivet对这些truth level objects进行dressed lepton，jet，missing transverse momentum
+的重建，然后通过系列运动学变量cut将工作空间调整为fiducial phase space。在完成了分析样本的准备后，我们构造了一系列运动学变量以尝试找出极化敏感的观测量，
+然后利用Machine Learning方法（BDT，DNN）进行多变量分析，最终构造出最为极化敏感的观测量。然后我们使用极大似然法利用上述template模拟提取极化fraction$f_{LL}$与
+信号强度$\mu_s$，并对误差进行估计。
+
+\section{论文结构}
+本文后续章节安排如下。第二章介绍 $WW$ 极化测量的理论框架与 fiducial phase 
+space，重点讨论自旋密度矩阵、极化分量以及 fiducial phase space 中 
+interference 的影响。第三章介绍 MC 事件样本的产生、truth-level object 
+reconstruction、事件选择以及极化敏感观测量的定义，并比较不同极化样本在这些观测
+量上的分布特征。第四章介绍基于 BDT 和 DNN 的多变量分析方法，构造用于后续拟合
+的 DNN score。第五章基于模板拟合和极大似然估计方法提取 $W_LW_L$ 信号强度与
+极化 fraction。第六章对全文工作进行总结，并讨论当前 truth-level 分析的局限性
+以及未来向 detector-level 和含系统误差分析扩展的可能方向。
+
+\chapter{理论框架与测量相空间}
+
+\section{极化计算框架与进展}
+
+$WW$ 极化测量是研究电弱相互作用和电弱对称性破缺机制的重要手段。标准模型中，
+$W$ 玻色子的纵向极化自由度来源于 Higgs 机制中的 Goldstone 模式。根据
+Goldstone boson equivalence theorem，在能量远大于 $W$ 玻色子质量的极限下，
+纵向极化 $W$ 玻色子的散射振幅可以与相应 Goldstone 玻色子的散射振幅联系起来
+\cite{ChanowitzGaillard1985}. 因此，$W_LW_L$ 分量对电弱对称性破缺机制、
+Higgs 机制对高能散射振幅幺正性的恢复，以及可能的超出标准模型新物理效应
+都具有较高敏感性。相比 inclusive $WW$ 截面测量，极化测量进一步分解了末态
+中的自旋信息，可以更细致地检验标准模型对规范玻色子相互作用的预言。
+
+从理论计算角度看，由于实验中观测到的是 $W$ 玻色子的衰变产物，而非稳定的
+外线 $W$ 玻色子，如何定义中间态 $W$ 的极化需要一定近似。最简单的处理方式
+是窄宽近似（narrow-width approximation, NWA）。在 NWA 中，利用
+$\Gamma_W/m_W\ll 1$ 的事实，将 $W$ 玻色子的产生和衰变近似因子化，并把
+$W$ 传播子的 Breit--Wigner 分布近似为 on-shell 贡献。这样可以在 on-shell
+$W$ 玻色子的静止系中定义极化矢量，并将截面分解为不同 helicity 或极化态的贡献。
+NWA 的优点是物理图像清晰、计算相对简单，但它忽略了部分 off-shell effect、
+non-resonant contribution 以及有限宽度带来的干涉效应，因此在真实 fiducial
+phase space 中可能不够精确。
+
+比 NWA 更精细的一种处理是双极点近似（double-pole approximation, DPA）。
+在 $pp\to WW\to\ell\nu\ell\nu$ 过程中，DPA 只保留两个 $W$ 传播子同时接近
+质量壳的 doubly-resonant contribution，并通过适当的 on-shell projection 将中间态
+$W$ 的动量投影到质量壳上，从而在振幅层面定义不同极化态的贡献
+\cite{Poncelet2021,DennerHaitzPelliccioli2024,DaoLe2024}. 这种方法能够在保持
+主要 doubly-resonant 物理贡献的同时，以较为规范不变的方式分离 $W_L$ 和
+$W_T$ 极化态。实际计算中，full off-shell calculation 包含所有 resonant、
+single-resonant 和 non-resonant 图，而 DPA 则把 doubly-resonant 的极化信号作为
+主要对象；二者之间的差异可视为理论建模中的非共振背景或近似误差。需要注意
+的是，即使在 DPA 或 NWA 中已经定义了极化态，在实验 fiducial phase space 中，
+由于相空间 cuts 会破坏全相空间积分下不同极化态之间的正交性，不同极化振幅
+之间的 interference 一般不会完全抵消，因此在模板拟合中需要显式考虑这一贡献。
+
+目前，规范玻色子极化测量已经在多个 LHC 过程里取得进展。单个 $W$ 玻色子的
+极化已在 $W+$jets 等过程中被测量，证明了利用末态轻子角分布提取 $W$ 极化信息
+的可行性 \cite{CMSWPolarization2011}. 在双玻色子体系中，ATLAS 已经在
+$W^\pm Z$ 产生过程中观测到规范玻色子的 joint-polarisation states，并测量了
+$f_{00}$、$f_{0T}$、$f_{T0}$ 和 $f_{TT}$ 等联合极化分量 \cite{ATLASWZPolarization2023}.
+对于 $WW$ 体系，目前公开结果更多集中在矢量玻色子散射拓扑中，尤其是
+same-sign $W^\pm W^\pm jj$ 过程。CMS 首次测量了 same-sign $WW$ 散射中不同
+极化分量的产生截面，并对双纵向极化分量给出了上限
+\cite{CMSPolarizedSSWW2021}. 近期 ATLAS 在 same-sign $WW$ 电弱产生中给出了
+至少一个纵向极化 $W$ 玻色子的证据，并对双纵向极化 $W_L^\pm W_L^\pm$ 产生
+给出了更严格限制 \cite{ATLASPolarizedSSWW2025}. 相比之下，本文研究的
+opposite-sign $pp\to WW\to\ell\ell\nu\nu$ 过程由于包含两个不可直接探测的中微子，
+无法完整重建两个 $W$ 玻色子的静止系，因此极化测量更加依赖极化敏感观测量、
+多变量分析方法以及模板拟合技术。这也是本文构造 DNN score 并研究
+interference template 对拟合影响的主要动机。
+
+
+\section{极化分析理论基础}
+
+首先关于极化的定义，对于$pp\to llvv$中的矢量玻色子，它们是以传播子的形式出现在费曼图中，下面列出了几张典型的费曼图：
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/feynman1.png}
+    \\
+    \textbf{(a)}\label{fig:feynman1}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/feynman4.png}
+    \\
+    \textbf{(b)}\label{fig:feynman2}
+  \end{minipage}
+  
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/feynman3.png}
+    \\
+    \textbf{(c)}\label{fig:feynman3}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{figures/feynman2.png}
+    \\
+    \textbf{(d)}\label{fig:feynman4}
+  \end{minipage}
+  \caption{$pp\to llvv$过程的典型费曼图}
+  \label{fig:feynman}
+\end{figure}
+我们并不认为这些矢量玻色子是稳定粒子
+，因此，逐事件为某个 $W$ 玻色子指定确定的极化本征态并不合理；
+更合适的做法是在统计意义上使用自旋密度矩阵描述其极化混合态\cite{ref9}。为了描述它的极化态，我们可以定义其自旋密度矩阵$\rho$
+\[
+\rho_{\lambda_1\lambda_2,\lambda_1'\lambda_2'}
+=
+\frac{
+\mathcal{M}_{\lambda_1\lambda_2}
+\mathcal{M}^{\dagger}_{\lambda_1'\lambda_2'}
+}{
+\sum_{\lambda_1,\lambda_2}
+|\mathcal{M}_{\lambda_1\lambda_2}|^2
+}.
+\]
+
+其中$\mathcal{M}_{\lambda_1\lambda_2}$为对应极化散射振幅，$\mathcal M_{\lambda_1\lambda_2}=\mathcal M_{\mu\nu} \epsilon_{\lambda_1}^\mu(p_1)\epsilon_{\lambda_2}^\nu(p_2)$
+在这里$\lambda_1,\lambda_2$代表极化态,$\lambda_1,\lambda_2\in\{+,-,0\}$，$\epsilon_{\lambda}^\mu(p)$为对应矢量玻色子的极化矢量。若是我们能够测量中微子的四动量
+进而重建W本身的四动量，那么我们就可以在W静止系中定义极化矢量并通过衰变产物角分布来完整测量SDM\cite{ref9}：
+$$
+\frac 1\sigma\frac{d\sigma}{d\Omega_1d\Omega_2}=(\frac{3}{4\pi})^2Tr(\rho \Pi_1\otimes \Pi_2)
+$$
+其中$d\Omega=sin\theta d\theta d\phi$为空间角微元，$\Pi_{ij}=\frac{\mathcal M_i \mathcal M^{\dagger}_j}{N_i N_j}$为衰变矩阵元，$N_i$为归一化因子，$\mathcal M_i$为对应极化态的衰变振幅。以$W-$为例，在$W-$质心系中，其衰变振幅$\mathcal M$可以写为：
+\begin{equation*}
+\begin{tikzpicture}[baseline=(b.base)]
+\begin{feynman}
+    \vertex (a) at (0,0) {\(W^-\)};
+    \vertex (b) at (1.8,0);
+    \vertex (c) at (3.5,0.8) {\(\ell\)};
+    \vertex (d) at (3.5,-0.8) {\(\nu\)};
+
+    \diagram* {
+        (a) -- [boson] (b),
+        (b) -- [fermion] (c),
+        (b) -- [fermion] (d),
+    };
+
+    \fill (b) circle (2pt);
+\end{feynman}
+\end{tikzpicture}
+=
+\begin{aligned}
+\mathcal M_-&=\frac12 g_w M(1+cos\theta)e^{-i\phi}\\
+\mathcal M_0&=-\frac{1}{\sqrt 2}g_w M sin\theta\\
+\mathcal M_+&=\frac12 g_w M(1-cos\theta)e^{i\phi}
+\end{aligned}
+\end{equation*}
+其中$\theta$和$\phi$分别为衰变产物在W质心系中的极角和方位角。上面的式子表明如果我们能够重建W的四动量，那么我们就可以在W的质心系中定义极化矢量并通过测量衰变产物的角分布来完整测量SDM。
+但是现在由于缺少了中微子的信息，实验上只能利用初态 parton 的总横动量近似为零来计算 missing transverse momentum 
+约束两个中微子横动量的矢量和，而无法分别确定每个中微子的四动量，这种不完全的约束使得我们无法重建W的四动量，于是我们暂且不追求测量完整密度矩阵，而是通过对密度矩阵的适当分解来提取不同极化态贡献。在这里我们的测量目标实际上是密度矩阵
+的对角元素的某些组合：
+$$
+\begin{aligned}
+f_{LL}&=\rho_{00,00}\\
+f_{TL}&=\rho_{-0,-0}+\rho_{+0,+0}\\
+f_{LT}&=\rho_{0-,0-}+\rho_{0+,0+}\\
+f_{TT}&=\rho_{++,++}+\rho_{+-,+-}+\rho_{-+,-+}+\rho_{--,--}
+\end{aligned}
+$$
+其中$L$和$T$分别代表纵向和横向极化态。为了测量这些分量，我们需要构造一系列极化敏感的观测量，
+假定我们测量的观测量为$X$，其对应本征态为$|x\rangle$，并假定$|ii'\rangle$为极化本征态，那么理论上该观测量的分布应当可以
+表示为
+$$
+\begin{aligned}
+\frac{d\sigma}{dX}&\propto \langle x| \rho |x\rangle\\
+&=f_{LL}T_{LL}(x)+f_{TL}T_{TL}(x)+f_{LT}T_{LT}(x)+f_{TT}T_{TT}(x)+\sum_{i \neq j}\rho_{ii',jj'}\langle x|ii' \rangle \langle jj'|x\rangle
+\end{aligned}
+$$
+其中$T_{ij}(x)=|\langle x|ij\rangle|^2 $表示对应极化态的分布函数。上面的式子意味着我们可以通过拟合观测量的分布来提取不同极化态的贡献。需要注意的是，除了对角元素之外，
+密度矩阵的非对角元素也会对观测量的分布产生影响，这意味着不同极化态分布的简单相加也许不会等于总分布，
+之后我们会将这二者的差视作不同极化态之间的interference并给出其估计。这样的interference一方面可以从测量的角度认为其来自
+密度矩阵非对角项，另一方面回溯我们对于密度矩阵的定义，我们也可以认为其来自于不同极化态之间的干涉效应，也就是不同极化
+散射振幅的交叉项，这些交叉项在全相空间积分下由于极化态的正交性它们会严格为零，也就意味着在full phase space下
+interference只会影响shape而不会影响总体的normalization，但是由于我们所工作的空间是fiducial phase space，这
+极化态之间的正交性会被破坏，于是interference会对总体的normalization也提出修正\cite{ref9,ref10}，这一点会在之后的拟合中得到体现并对拟合参数提出限制。
+
+\section{测量相空间}
+本文采用的 fiducial phase space 参考了 ATLAS 对 $W^+W^-\to e\nu\mu\nu$
+过程的 fiducial cross-section 测量，并根据 truth-level 研究需要进行了简化~\cite{ref14}。
+我们需要在保证统计量的同时尽可能的减少背景的干扰，图2.2\cite{ref14}给出了实验测量相空间中信号与背景具体成分示意图，表2.1给出了我们选择的测量相空间
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/ref_bkg.png}
+  \caption{WW过程的信号与背景成分示意图}
+  \label{fig:ww_bkg}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{相空间选择}
+  \label{tab:exampletable}
+  \begin{tabular}{cl}
+    \toprule
+    变量   & cutoff                                       \\
+    \midrule
+    electron & $p_T>27GeV,|\eta|\in [0,1.37]\cup[1.52,2.5]$ \\
+    veto electron & $p_T>10GeV,|\eta|\in [0,1.37]\cup[1.52,2.5]$ \\
+    muon & $p_T>27GeV,|\eta|<2.5$   \\
+    veto muon &  $p_T>10GeV,|\eta|<2.5$  \\
+    Dressed lepton & $\delta R<0.1$  \\
+    di-lepton mass & $m_{ll}>85GeV$ \\
+    jets & $p_T>30GeV,|\eta|<2.5$ , b jets veto\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+考虑到W衰变为轻子后由于轻子能量本身较高可能进一步辐射出光子，我们定义角距离$\delta R=\sqrt{(\Delta\eta)^2+(\Delta\phi)^2}<0.1$的带电轻子和光子
+的四动量加和为dressed lepton四动量并选择了dressed lepton来定义我们的lepton对象，这样可以部分恢复被辐射掉的能量来保证重建效果
+，同时由于探测器的结构限制，在低横动量区域信噪比较低，我们选择了较高的lepton $p_T$ cut来保证事件的触发效率，$m_{\ell\ell}$ cut 目的在于一定程度上调节低质量 Drell--Yan 与非共振背景的贡献。
+veto lepton的存在则是为了排除多轻子背景，保证我们的分析对象只包含来自于WW对的轻子，
+同时由于b jets的存在会引入$t\to bW$背景，我们也对b jets进行了veto。之后我们会在这个相空间内进行极化分量的测量工作。
+
+并且注意到在全相空间积分时，由于极化态的正交性，上面所提到的interference只会对shape产生影响，
+总积分应当为0，但在我们所选定的fiducial phase space内，由于相空间的限制，极化态的正交性不再完全满足，
+因此interference对于总截面也会有一定的影响，我们会在之后的分析中对其进行估计。

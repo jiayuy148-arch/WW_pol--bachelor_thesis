@@ -1,0 +1,186 @@
+\begin{thebibliography}{24}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{#1}
+\expandafter\ifx\csname urlstyle\endcsname\relax\else
+  \urlstyle{same}\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \DeclareUrlCommand\doi{\urlstyle{rm}}
+  \def\eprint#1#2{#2}
+\else
+  \def\doi#1{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+  \let\eprint\href
+\fi
+
+\bibitem[{ATLAS Collaboration}(2012)]{ref11}
+{ATLAS Collaboration}.
+\newblock Observation of a new particle in the search for the {Standard Model}
+  {Higgs} boson with the {ATLAS} detector at the {LHC}\allowbreak[J/OL].
+\newblock Phys. Lett. B, 2012, 716: 1-29.
+\newblock DOI: \doi{10.1016/j.physletb.2012.08.020}.
+
+\bibitem[{CMS Collaboration}(2012)]{ref12}
+{CMS Collaboration}.
+\newblock Observation of a new boson at a mass of 125 {GeV} with the {CMS}
+  experiment at the {LHC}\allowbreak[J/OL].
+\newblock Phys. Lett. B, 2012, 716: 30-61.
+\newblock DOI: \doi{10.1016/j.physletb.2012.08.021}.
+
+\bibitem[Chanowitz et~al.(1985)Chanowitz and Gaillard]{ref13}
+CHANOWITZ M~S, GAILLARD M~K.
+\newblock The {TeV} physics of strongly interacting {$W$}'s and
+  {$Z$}'s\allowbreak[J/OL].
+\newblock Nucl. Phys. B, 1985, 261: 379-431.
+\newblock DOI: \doi{10.1016/0550-3213(85)90580-2}.
+
+\bibitem[{CDF and D0 Collaborations}(2012)]{ref1}
+{CDF and D0 Collaborations}.
+\newblock Combination of {CDF} and {D0} measurements of the {$W$} boson
+  helicity in top quark decays\allowbreak[J/OL].
+\newblock Phys. Rev. D, 2012, 85: 071106.
+\newblock DOI: \doi{10.1103/PhysRevD.85.071106}.
+
+\bibitem[{CDF Collaboration}(2010)]{ref2}
+{CDF Collaboration}.
+\newblock Measurement of {$W$}-boson polarization in top-quark decay in
+  {$p\bar{p}$} collisions at {$\sqrt{s}=1.96$ TeV}\allowbreak[J/OL].
+\newblock Phys. Rev. Lett., 2010, 105: 042002.
+\newblock DOI: \doi{10.1103/PhysRevLett.105.042002}.
+
+\bibitem[{CMS Collaboration}(2011)]{ref8}
+{CMS Collaboration}.
+\newblock Measurement of the polarization of {$W$} bosons with large transverse
+  momenta in {$W$}+jets events at the {LHC}\allowbreak[J/OL].
+\newblock Phys. Rev. Lett., 2011, 107: 021802.
+\newblock DOI: \doi{10.1103/PhysRevLett.107.021802}.
+
+\bibitem[{ATLAS Collaboration}(2023)]{ref9}
+{ATLAS Collaboration}.
+\newblock Observation of gauge boson joint-polarisation states in {$W^{\pm}Z$}
+  production from {$pp$} collisions at {$\sqrt{s}=13$ TeV} with the {ATLAS}
+  detector\allowbreak[J/OL].
+\newblock Phys. Lett. B, 2023, 843: 137895.
+\newblock DOI: \doi{10.1016/j.physletb.2023.137895}.
+
+\bibitem[Chanowitz et~al.(1985)Chanowitz and Gaillard]{ChanowitzGaillard1985}
+CHANOWITZ M~S, GAILLARD M~K.
+\newblock The {TeV} physics of strongly interacting {$W$}'s and
+  {$Z$}'s\allowbreak[J/OL].
+\newblock Nucl. Phys. B, 1985, 261: 379-431.
+\newblock DOI: \doi{10.1016/0550-3213(85)90580-2}.
+
+\bibitem[Poncelet et~al.(2021)Poncelet and Popescu]{Poncelet2021}
+PONCELET R, POPESCU A.
+\newblock {NNLO QCD} study of polarised {$W^+W^-$} production at the
+  {LHC}\allowbreak[J/OL].
+\newblock JHEP, 2021, 07: 023.
+\newblock DOI: \doi{10.1007/JHEP07(2021)023}.
+
+\bibitem[Denner et~al.(2024)Denner, Haitz, and
+  Pelliccioli]{DennerHaitzPelliccioli2024}
+DENNER A, HAITZ C, PELLICCIOLI G.
+\newblock {NLO EW} corrections to polarised {$W^+W^-$} production and decay at
+  the {LHC}\allowbreak[J/OL].
+\newblock Phys. Lett. B, 2024, 850: 138539.
+\newblock DOI: \doi{10.1016/j.physletb.2024.138539}.
+
+\bibitem[Dao et~al.(2024)Dao and Le]{DaoLe2024}
+DAO T~N, LE D~N.
+\newblock {NLO} electroweak corrections to doubly-polarized {$W^+W^-$}
+  production at the {LHC}\allowbreak[J/OL].
+\newblock Eur. Phys. J. C, 2024, 84: 244.
+\newblock DOI: \doi{10.1140/epjc/s10052-024-12579-y}.
+
+\bibitem[{CMS Collaboration}(2011)]{CMSWPolarization2011}
+{CMS Collaboration}.
+\newblock Measurement of the polarization of {$W$} bosons with large transverse
+  momenta in {$W$}+jets events at the {LHC}\allowbreak[J/OL].
+\newblock Phys. Rev. Lett., 2011, 107: 021802.
+\newblock DOI: \doi{10.1103/PhysRevLett.107.021802}.
+
+\bibitem[{ATLAS Collaboration}(2023)]{ATLASWZPolarization2023}
+{ATLAS Collaboration}.
+\newblock Observation of gauge boson joint-polarisation states in {$W^{\pm}Z$}
+  production from {$pp$} collisions at {$\sqrt{s}=13$ TeV} with the {ATLAS}
+  detector\allowbreak[J/OL].
+\newblock Phys. Lett. B, 2023, 843: 137895.
+\newblock DOI: \doi{10.1016/j.physletb.2023.137895}.
+
+\bibitem[{CMS Collaboration}(2021)]{CMSPolarizedSSWW2021}
+{CMS Collaboration}.
+\newblock Measurements of production cross sections of polarized same-sign
+  {$W$} boson pairs in association with two jets in proton-proton collisions at
+  {$\sqrt{s}=13$ TeV}\allowbreak[J/OL].
+\newblock Phys. Lett. B, 2021, 812: 136018.
+\newblock DOI: \doi{10.1016/j.physletb.2020.136018}.
+
+\bibitem[{ATLAS Collaboration}(2025)]{ATLASPolarizedSSWW2025}
+{ATLAS Collaboration}.
+\newblock Evidence for longitudinally polarized {$W$} bosons in the electroweak
+  production of same-sign {$W$} boson pairs in association with two jets in
+  {$pp$} collisions at {$\sqrt{s}=13$ TeV} with the {ATLAS}
+  detector\allowbreak[J].
+\newblock Phys. Rev. Lett., 2025.
+
+\bibitem[Dao et~al.(2023)Dao and Le]{ref10}
+DAO T~N, LE D~N.
+\newblock {NLO} electroweak corrections to doubly-polarized {$W^+W^-$}
+  production at the {LHC}\allowbreak[A].
+\newblock 2023.
+\newblock arXiv: \eprint{https://arxiv.org/abs/2311.17027}{2311.17027}.
+
+\bibitem[{ATLAS Collaboration}(2019)]{ref14}
+{ATLAS Collaboration}.
+\newblock Measurement of fiducial and differential {$W^+W^-$} production
+  cross-sections at {$\sqrt{s}=13$ TeV} with the {ATLAS}
+  detector\allowbreak[J/OL].
+\newblock Eur. Phys. J. C, 2019, 79: 884.
+\newblock DOI: \doi{10.1140/epjc/s10052-019-7371-6}.
+
+\bibitem[Alioli et~al.(2010)Alioli, Nason, Oleari, and Re]{ref3}
+ALIOLI S, NASON P, OLEARI C, et~al.
+\newblock A general framework for implementing {NLO} calculations in shower
+  {Monte Carlo} programs: the {POWHEG BOX}\allowbreak[J/OL].
+\newblock J. High Energy Phys., 2010, 06: 043.
+\newblock DOI: \doi{10.1007/JHEP06(2010)043}.
+
+\bibitem[Sj{"o}strand et~al.(2015)Sj{"o}strand, Ask, Christiansen, Corke,
+  Desai, Ilten, Mrenna, Prestel, Rasmussen, and Skands]{ref4}
+SJ{"o}STRAND T, ASK S, CHRISTIANSEN J~R, et~al.
+\newblock An introduction to {PYTHIA} 8.2\allowbreak[J/OL].
+\newblock Comput. Phys. Commun., 2015, 191: 159-177.
+\newblock DOI: \doi{10.1016/j.cpc.2015.01.024}.
+
+\bibitem[Buckley et~al.(2013)Buckley, Butterworth, Grellscheid, Hoeth,
+  L{"o}nnblad, Monk, Schulz, and Siegert]{ref5}
+BUCKLEY A, BUTTERWORTH J, GRELLSCHEID D, et~al.
+\newblock {Rivet} user manual\allowbreak[J/OL].
+\newblock Comput. Phys. Commun., 2013, 184\allowbreak (12): 2803-2819.
+\newblock DOI: \doi{10.1016/j.cpc.2013.05.021}.
+
+\bibitem[Cacciari et~al.(2008)Cacciari, Salam, and Soyez]{ref15}
+CACCIARI M, SALAM G~P, SOYEZ G.
+\newblock The anti-{$k_t$} jet clustering algorithm\allowbreak[J/OL].
+\newblock J. High Energy Phys., 2008, 04: 063.
+\newblock DOI: \doi{10.1088/1126-6708/2008/04/063}.
+
+\bibitem[Lin(1991)]{ref16}
+LIN J.
+\newblock Divergence measures based on the {Shannon} entropy\allowbreak[J/OL].
+\newblock IEEE Trans. Inf. Theory, 1991, 37\allowbreak (1): 145-151.
+\newblock DOI: \doi{10.1109/18.61115}.
+
+\bibitem[Cowan et~al.(2011)Cowan, Cranmer, Gross, and Vitells]{ref17}
+COWAN G, CRANMER K, GROSS E, et~al.
+\newblock Asymptotic formulae for likelihood-based tests of new
+  physics\allowbreak[J/OL].
+\newblock Eur. Phys. J. C, 2011, 71: 1554.
+\newblock DOI: \doi{10.1140/epjc/s10052-011-1554-0}.
+
+\bibitem[Verkerke et~al.(2003)Verkerke and Kirkby]{ref18}
+VERKERKE W, KIRKBY D.
+\newblock The {RooFit} toolkit for data modeling\allowbreak[C]//\allowbreak
+Proceedings of the 13th International Conference on Computing in High-Energy
+  and Nuclear Physics.
+\newblock 2003.
+
+\end{thebibliography}
